@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Quiz</title>
+<style>
+    body { font-family: Arial; text-align: center; }
+    .quiz-container { max-width: 400px; background-color: rgb(248, 177, 255); margin: auto; }
+    button { padding: 10px; background-color: rgb(255, 203, 239); margin-top: 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+    <h1>Simple Quiz On HTML</h1>
+    <div class="quiz-container">
+        <p id="question"></p>
+        <div id="answers"></div>
+        <button id="nextBtn" onclick="nextQuestion()">Next</button>
+        <p id="score"></p>
+    </div>
+
+<script>
+    const quizData = [
+        { question: "Which tag is used to create an unordered list in HTML?", answers: ["<ol>", "<ul>", "<li>"], correct: "<ul>" },
+        { question: "Which HTML5 element is used to define navigation links?", answers: ["<menu>", "<navi>", "<nav>"], correct: "<nav>" },
+        { question: "HTML stands for?", answers: ["HyperText Markup Language", "Hot Mail", "HighText Machine Language"], correct: "HyperText Markup Language" },
+        { question: "In which year HTML came into existence?", answers: ["1983","1991","1995"], correct: "1991" },
+        { question: "Who is the creator of HTML?", answers: ["Tim Berners-Lee", "Bill Gates", "Steve Jobs"], correct: "Tim Berners-Lee" },
+        { question: "Which tag is used to create a hyperlink in HTML?", answers: ["<a>", "<link>", "<url>"], correct: "<a>" },
+        { question: "Which tag is used to define the largest heading in HTML?", answers: ["<head>", "<h6>", "<h1>"], correct: "<h1>" },
+        { question: "Which tag is used to define a paragraph in HTML?", answers: ["<pg>", "<p>", "<para>"], correct: "<p>" },
+        { question: "Which attribute is used to specify an image source in the <img> tag?", answers: ["href", "alt", "src"], correct: "src" },
+        { question: "Which attribute is used to provide alternative text for an image in HTML?", answers: ["title", "alt", "src"], correct: "alt" } 
+    ];
+
+    let current = 0, score = 0;
+
+    function loadQuestion() {
+        const q = quizData[current];
+        document.getElementById("question").textContent = q.question;
+        document.getElementById("answers").innerHTML = "";
+        q.answers.forEach(a => {
+            const btn = document.createElement("button");
+            btn.textContent = a;
+            btn.onclick = () => {
+                if (a === q.correct) score++;
+                nextQuestion();
+            };
+            document.getElementById("answers").appendChild(btn);
+        });
+    }
+
+    function nextQuestion() {
+        current++;
+        if (current < quizData.length) {
+            loadQuestion();
+        } else {
+            document.getElementById("question").textContent = "Quiz Finished!";
+            document.getElementById("answers").innerHTML = "";
+            document.getElementById("score").textContent = `Your Score: ${score}/${quizData.length}`;
+            document.getElementById("nextBtn").textContent = "Restart Quiz";
+            document.getElementById("nextBtn").onclick = restartQuiz;
+        }
+    }
+
+    function restartQuiz() {
+        current = 0;
+        score = 0;
+        document.getElementById("score").textContent = "";
+        document.getElementById("nextBtn").textContent = "Next";
+        document.getElementById("nextBtn").onclick = nextQuestion;
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>
